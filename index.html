@@ -3,126 +3,77 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vertretung Germann</title>
+  <title>Vertretung Germann – 11.12.2026</title>
   <style>
     body {
       font-family: Arial, sans-serif;
       margin: 30px;
       line-height: 1.6;
+      max-width: 700px;
     }
-    .form-group {
+    h1 {
+      margin-bottom: 5px;
+    }
+    .datum {
+      color: #555;
+      font-size: 18px;
+      margin-top: 0;
+      margin-bottom: 25px;
+    }
+    details {
       margin-bottom: 15px;
-    }
-    .klasse-bereich {
-      display: none;
-      margin-top: 20px;
-      padding: 15px;
-      border: 1px solid #ddd;
+      padding: 14px 18px;
+      border: 1px solid #ccc;
       border-radius: 6px;
       background-color: #f9f9f9;
     }
-    select {
-      font-size: 16px;
-      padding: 6px 12px;
-      margin-top: 6px;
+    summary {
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
     }
     ul {
-      margin-top: 10px;
+      margin-top: 12px;
+      margin-bottom: 5px;
     }
     li {
       margin-bottom: 8px;
+    }
+    a {
+      color: #0056b3;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    a:hover {
+      text-decoration: underline;
     }
   </style>
 </head>
 <body>
 
-  <!-- Große Überschrift -->
   <h1>Vertretung Germann</h1>
-
-  <!-- Schritt 1: Tag auswählen -->
-  <div class="form-group">
-    <label for="tagSelect"><strong>1. Bitte Tag auswählen:</strong></label><br>
-    <select id="tagSelect" onchange="aendereTag()">
-      <option value="">-- Tag wählen --</option>
-      <option value="tag17">11.12.2026</option>
-    </select>
-  </div>
-
-  <!-- Schritt 2a: Klassen-Auswahl für 11.12. -->
-  <div id="auswahl_tag17" class="form-group" style="display: none;">
-    <label for="klasseSelect17"><strong>2. Bitte Klasse auswählen (11.12.):</strong></label><br>
-    <select id="klasseSelect17" onchange="zeigeMaterial()">
-      <option value="">-- Klasse wählen --</option>
-      <option value="klasse5">5bR</option>
-      <option value="klasse9">10aH</option>
-    </select>
-  </div>
-
-  <!-- ==================== MATERIALIEN 11.12. ==================== -->
+  <p class="datum">Datum: <strong>11.12.2026</strong></p>
+  <p>Bitte Klasse anklicken:</p>
 
   <!-- Bereich für 5bR -->
-  <div id="klasse5" class="klasse-bereich">
-    <h2>Materialien für die Klassen 5bR</h2>
+  <details>
+    <summary>Klasse 5bR</summary>
     <ul>
       <li>
         <a href="Jugendschutz.pdf" download>Aufgaben Jugendschutz herunterladen (PDF)</a>
       </li>
     </ul>
-  </div>
+  </details>
 
   <!-- Bereich für 10aH -->
-  <div id="klasse9" class="klasse-bereich">
-    <h2>Materialien für die Klasse 10aH</h2>
+  <details>
+    <summary>Klasse 10aH</summary>
     <ul>
       <li>
         <a href="Binnenmarkt.pdf" download>Binnenmarkt herunterladen (PDF)</a>
       </li>
     </ul>
-  </div>
-
-  <!-- JavaScript für die Steuerung -->
-  <script>
-    function verbergeAlleMaterialien() {
-      const bereiche = document.querySelectorAll('.klasse-bereich');
-      bereiche.forEach(b => b.style.display = 'none');
-    }
-
-    function aendereTag() {
-      const gewaehlterTag = document.getElementById('tagSelect').value;
-      
-      // Klassen-Dropdowns ausblenden und zurücksetzen
-      document.getElementById('auswahl_tag17').style.display = 'none';
-      document.getElementById('auswahl_tag18').style.display = 'none';
-      document.getElementById('klasseSelect17').value = '';
-      document.getElementById('klasseSelect18').value = '';
-      
-      verbergeAlleMaterialien();
-
-      // Passendes Klassen-Dropdown einblenden
-      if (gewaehlterTag === 'tag17') {
-        document.getElementById('auswahl_tag17').style.display = 'block';
-      } else if (gewaehlterTag === 'tag18') {
-        document.getElementById('auswahl_tag18').style.display = 'block';
-      }
-    }
-
-    function zeigeMaterial() {
-      verbergeAlleMaterialien();
-
-      const gewaehlterTag = document.getElementById('tagSelect').value;
-      let gewaehlteKlasse = '';
-
-      if (gewaehlterTag === 'tag17') {
-        gewaehlteKlasse = document.getElementById('klasseSelect17').value;
-      } else if (gewaehlterTag === 'tag18') {
-        gewaehlteKlasse = document.getElementById('klasseSelect18').value;
-      }
-
-      if (gewaehlteKlasse) {
-        document.getElementById(gewaehlteKlasse).style.display = 'block';
-      }
-    }
-  </script>
+  </details>
 
 </body>
 </html>
